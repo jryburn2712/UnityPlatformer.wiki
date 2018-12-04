@@ -14,6 +14,41 @@ The script's update method delegates its work to whichever State is currently se
 ### The InputSystem Script
 This script is pretty straightforward. It has its own update loop which constantly checks for input from the User and then calls the correct State method accordingly. Each State handles input on its own so there is never a call to a specific State, just calls to the character's currently set state. The States are set from within other states, so the InputSystem does not do any State setting. The only reference currently in this script is a reference to the Player script, which is set in the `Awake()` method. 
 
+### States
+The `State` class is an abstract class that every state extends. It implements 2 interfaces -- `IState` and `IInputHandler`. `IState` currently contains 4 methods that `State` must implement:
+```C#
+    void OnStateEnter(Player player);
+    void OnStateExit(Player player);
+    void SetState(Player player, State state);
+    void Tick(Player player);
+```
+
+Every character state that extends `State` **must** implement the `Tick()` method. The other 3 may or may not need to be implemented. Use those as you see fit (Usually the `OnStateEnter()` method is needed). Most of these method bodies are empty in `State.cs` so calling the super (or base) method when you override them usually isn't necessary, however there is one exception:
+
+```C#
+    public virtual void SetState(Player player, State state)
+    {
+        player.State.OnStateExit(player);
+        player.State = state;
+        player.State.OnStateEnter(player);
+    }
+```
+
+What this does is call's the current State's `OnStateExit(Player player)` method,  sets the new state, then calls that new State's `OnStateEnter(Player player)` method. So if, for some reason, you need to override the `SetState()` method in one of your states, you **must** call `base.SetState()`  from within it.
+
+`IInputHandler` contains the methods that will be called when a User presses a key or button. A state can override whichever methods are needed, however `State.cs` must still implement them all. The methods currently declared in `IInputHandler` are:
+
+```C#
+    void OnMovePressed(Player player, Direction direction);
+    void OnJumpPressed(Player player);
+
+    void OnMoveReleased(Player player, Direction direction);
+    void OnJumpReleased(Player player);
+
+    void OnNothingPressed(Player player);
+```
+These are pretty self-explanatory. These will be called by the InputSystem when certain buttons are pressed by the User and whichever State is currently set on the character will handle them.. Again, any class that extends `State` can override these methods and do whatever they want with them. 
+
 # How it Works
 When the game starts, the Player.cs script's Start() method will run. This is where initialization for the character takes place. Here, we set our references to the player's Animator and CachedRigidBody. We also initialize the State Dictionary and set the initial State of the character to the IdleState. 
 
