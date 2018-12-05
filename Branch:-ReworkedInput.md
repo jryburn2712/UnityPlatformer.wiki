@@ -112,3 +112,9 @@ The `InputSystem` runs side-by-side with the character's `Update()` method. Ever
 ```
 
 It simply tells the state which method to run depending on what was pressed. From here, the program flow continues into whichever State is set, and the character actions will take place there.
+
+The basic flow looks something like this:
+
+![Program Flow](https://i.imgur.com/Do0vn9L.png)
+
+The `InputSystem' constantly checks for input and sends it along to the State. The `Player' script is constantly looping as well and calling `State.Tick()`. It's essentially "pulling" updates from the state to draw to the screen.
