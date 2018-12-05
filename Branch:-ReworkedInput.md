@@ -34,7 +34,7 @@ Every character state that extends `State` **must** implement the `Tick()` metho
     }
 ```
 
-What this does is call's the current State's `OnStateExit(Player player)` method,  sets the new state, then calls that new State's `OnStateEnter(Player player)` method. So if, for some reason, you need to override the `SetState()` method in one of your states, you **must** call `base.SetState()`  from within it.
+What this does is call the current State's `OnStateExit(Player player)` method,  sets the new state, then calls that new State's `OnStateEnter(Player player)` method. So if, for some reason, you need to override the `SetState()` method in one of your states, you **must** call `base.SetState()`  from within it.
 
 `IInputHandler` contains the methods that will be called when a User presses a key or button. A state can override whichever methods are needed, however `State.cs` must still implement them all. The methods currently declared in `IInputHandler` are:
 
