@@ -47,7 +47,7 @@ What this does is call the current State's `OnStateExit(Player player)` method, 
 
     void OnNothingPressed(Player player);
 ```
-These are pretty self-explanatory. These will be called by the InputSystem when certain buttons are pressed by the User and whichever State is currently set on the character will handle them.. Again, any class that extends `State` can override these methods and do whatever they want with them. 
+These are pretty self-explanatory. These will be called by the InputSystem when certain buttons are pressed by the User and whichever State is currently set on the character will handle them. Again, any class that extends `State` can override these methods and do whatever they want with them. 
 
 # How it Works
 
