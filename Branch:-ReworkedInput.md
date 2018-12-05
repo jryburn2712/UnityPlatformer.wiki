@@ -53,7 +53,7 @@ These are pretty self-explanatory. These will be called by the InputSystem when 
 
 ## Starting Up
 
-When the game starts, the Player.cs script's Start() method will run. This is where initialization for the character takes place. Here, we set our references to the player's Animator and CachedRigidBody. We also initialize the State Dictionary and set the initial State of the character to the IdleState. 
+When the game starts, the Player.cs script's Start() method will run. This is where initialization for the character takes place. Here, we set our references to the player's Animator and RigidBody2D. We also initialize the State Dictionary and set the initial State of the character to the IdleState. 
 
 ### The State Dictionary
 The State [Dictionary](https://docs.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2?view=netframework-4.7.2) is simply a list of key/value pairs that are used to cache the States that the character will use. The character switches states a lot, so caching the states allows us to avoid creating a new State every time that happens. The initialization of the Dictionary looks like this:
