@@ -50,6 +50,9 @@ What this does is call's the current State's `OnStateExit(Player player)` method
 These are pretty self-explanatory. These will be called by the InputSystem when certain buttons are pressed by the User and whichever State is currently set on the character will handle them.. Again, any class that extends `State` can override these methods and do whatever they want with them. 
 
 # How it Works
+
+## Starting Up
+
 When the game starts, the Player.cs script's Start() method will run. This is where initialization for the character takes place. Here, we set our references to the player's Animator and CachedRigidBody. We also initialize the State Dictionary and set the initial State of the character to the IdleState. 
 
 ### The State Dictionary
@@ -69,8 +72,43 @@ A usage example would be when the IdleState class receives a move input from the
             base.OnMovePressed(player, direction);        
             //Set the new state and pass the button press along to it.
             player.State.SetState(player, player.states[StateType.MOVE]);
+            //We need to pass the Move onto the new state so it doesn't get skipped.
             player.State.OnMovePressed(player, direction);
         }
 ```
 
 The character was in the `IdleState` when the InputSystem called its `OnMovePressed` method. We set the character's new state by getting the cached MoveState by calling `player.states[StateType.MOVE]`, then we pass the move along to the newly set `MoveState`.
+
+## Main Loop
+After the character is initialized, it moves to the `Update()` method. The only thing called here is the current state's `Tick()` method. So almost all character logic will be handled by the State. 
+
+### Handling User Input
+The `InputSystem` runs side-by-side with the character's `Update()` method. Every frame, it will check for certain key presses in its own `Update()` method and handle them accordingly:
+
+```C#
+    void Update()
+    {
+        
+        //Nothing was pressed
+        if (!Input.anyKey)
+        {
+            player.State.OnNothingPressed(player);
+            return;
+        }
+        if (Input.GetAxis("Horizontal") < 0) //Input.GetKeyDown(KeyCode.A)) // left
+        {
+            player.State.OnMovePressed(player, Direction.LEFT);
+        }
+        if (Input.GetAxis("Horizontal") > 0) //Input.GetKeyDown(KeyCode.D)) // right
+        {
+            player.State.OnMovePressed(player, Direction.RIGHT);
+        }
+        if (Input.GetKeyDown(KeyCode.Space)) // jump
+        {
+            player.State.OnJumpPressed(player);
+        }
+
+    }
+```
+
+It simply tells the state which method to run depending on what was pressed. From here, the program flow continues into whichever State is set, and the character actions will take place there.
