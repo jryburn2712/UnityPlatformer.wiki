@@ -117,4 +117,4 @@ The basic flow looks something like this:
 
 ![Program Flow](https://i.imgur.com/Do0vn9L.png)
 
-The `InputSystem' constantly checks for input and sends it along to the State. The `Player' script is constantly looping as well and calling `State.Tick()`. It's essentially "pulling" updates from the state to draw to the screen.
+The `InputSystem` constantly checks for input and sends it along to the State which updates the character accordingly. The `Player` script is constantly looping as well and calling `State.Tick()`. It's essentially "pulling" updates from the state to draw to the screen.
